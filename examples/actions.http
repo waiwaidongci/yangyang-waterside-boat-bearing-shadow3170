@@ -149,3 +149,67 @@ Content-Type: application/json
   "rpm": 1550,
   "floor": 25
 }
+
+###
+
+# 8. 开独立观测研究单（候选代际 2，圈定 stern 轴转速桶 6）
+POST {{base}}/v1/actions/open-study-order
+Content-Type: application/json
+
+{
+  "study": "shift-1-stern",
+  "scope": "harbor-service-dock",
+  "edition": 2,
+  "cells": [
+    {"shaft": "stern", "bucket": 6}
+  ],
+  "sample_bp": 10000,
+  "min_per_cell": 1,
+  "budget": 4,
+  "at": 111
+}
+
+###
+
+# 9. 回读研究单进度（每格采用数、尚缺数、相对流量偏差）
+POST {{base}}/v1/actions/read-study-order
+Content-Type: application/json
+
+{
+  "study": "shift-1-stern"
+}
+
+###
+
+# 10. 生成换版回执（研究单验收 + 原有影子比对）
+POST {{base}}/v1/actions/issue-promotion-receipt
+Content-Type: application/json
+
+{
+  "study": "shift-1-stern",
+  "epoch": 1,
+  "at": 120
+}
+
+###
+
+# 11. 候选换版生效（快照继续或重验原回执）
+POST {{base}}/v1/actions/activate-promotion
+Content-Type: application/json
+
+{
+  "study": "shift-1-stern",
+  "epoch": 1,
+  "at": 121,
+  "handling": "snapshot"
+}
+
+###
+
+# 12. 凭研究单号回读当时放行用的明细
+POST {{base}}/v1/actions/read-promotion-receipt
+Content-Type: application/json
+
+{
+  "study": "shift-1-stern"
+}

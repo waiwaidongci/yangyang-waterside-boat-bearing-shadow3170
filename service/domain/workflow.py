@@ -1,5 +1,5 @@
 """Wire the operator's actions to publication, input, and exposure transactions."""
-from . import dispatch, editions, events, live_sources, strategy
+from . import dispatch, editions, events, live_sources, strategy, study
 
 
 def configure(db):
@@ -7,10 +7,14 @@ def configure(db):
     live_sources.configure(db)
     dispatch.configure(db)
     events.configure(db)
+    study.configure(db)
 
 
 def publish(db, data):
-    return editions.move(db, data, dispatch.gate if strategy.SHADOW else None)
+    gate = dispatch.gate if strategy.SHADOW else None
+    if gate is not None:
+        study.require_no_pending(db, data)
+    return editions.move(db, data, gate)
 
 
 def diagnose(db, data):
@@ -65,8 +69,14 @@ ACTIONS = {
     'read-feedback-summary': lambda db, data: events.summary(db, data, strategy),
     'unresolved-feedback': lambda db, data: events.unresolved(db, data, strategy),
     'sample-outcomes': lambda db, data: events.sample(db, data, strategy),
+    'open-study-order': study.open_order,
+    'read-study-order': study.read,
+    'issue-promotion-receipt': lambda db, data: study.issue(db, data, dispatch.gate),
+    'activate-promotion': lambda db, data: study.activate(db, data, strategy, dispatch.evaluate),
+    'read-promotion-receipt': study.read_receipt,
 }
 if strategy.SHADOW:
     ACTIONS['mirror-search-query'] = lambda db, data: dispatch.mirror(db, data, strategy)
 
 REPLAY_ACTIONS = {strategy.ACTIONS[action] for action in ('stage', 'publish', 'bind', 'observe', 'feedback')}
+REPLAY_ACTIONS |= {'open-study-order', 'issue-promotion-receipt', 'activate-promotion'}

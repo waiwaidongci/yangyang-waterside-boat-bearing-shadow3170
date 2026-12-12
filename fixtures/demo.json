@@ -401,5 +401,178 @@
       "epoch": 1,
       "at": 129
     }
+  },
+  {
+    "action": "stage-bearing-index",
+    "data": {
+      "name": "dawn-facets",
+      "baseline": "inner-band",
+      "ttl": 90,
+      "budget": 175,
+      "min_sample": 1,
+      "scope_floor": 1,
+      "holdout_bp": 0,
+      "entries": [
+        {
+          "key": "inner-band",
+          "label": "dawn shaft index",
+          "shaft": "stern",
+          "rpm_low": 1100,
+          "rpm_high": 1800,
+          "orders": [
+            "axial"
+          ]
+        },
+        {
+          "key": "outer-band",
+          "label": "outer-band public output",
+          "shaft": "stern",
+          "rpm_low": 1400,
+          "rpm_high": 2400,
+          "orders": [
+            "axial",
+            "lateral"
+          ]
+        },
+        {
+          "key": "partial-row"
+        }
+      ]
+    },
+    "expect": {
+      "edition": 3,
+      "accepted": 2
+    }
+  },
+  {
+    "action": "open-study-order",
+    "data": {
+      "study": "shift-2-stern",
+      "scope": "harbor-service-dock",
+      "edition": 3,
+      "cells": [
+        {
+          "shaft": "stern",
+          "bucket": 6
+        }
+      ],
+      "sample_bp": 10000,
+      "min_per_cell": 1,
+      "budget": 4,
+      "at": 130
+    },
+    "expect": {
+      "status": "open",
+      "total_adopted": 0,
+      "budget": 4
+    }
+  },
+  {
+    "action": "search-bearing-alarms",
+    "data": {
+      "scope": "harbor-service-dock",
+      "at": 131,
+      "receipt": "shift-q1",
+      "shaft": "stern",
+      "wanted": [
+        "axial",
+        "lateral"
+      ],
+      "rpm": 1550,
+      "floor": 25
+    },
+    "expect": {
+      "selected": "outer-band"
+    }
+  },
+  {
+    "action": "read-study-order",
+    "data": {
+      "study": "shift-2-stern"
+    },
+    "expect": {
+      "status": "open",
+      "total_adopted": 1,
+      "total_traffic": 1
+    }
+  },
+  {
+    "action": "mirror-search-query",
+    "data": {
+      "scope": "harbor-service-dock",
+      "at": 132,
+      "receipt": "mirror-2",
+      "shaft": "stern",
+      "wanted": [
+        "axial",
+        "lateral"
+      ],
+      "rpm": 1550,
+      "floor": 25,
+      "edition": 3
+    },
+    "expect": {
+      "unsafe": false,
+      "lost": []
+    }
+  },
+  {
+    "action": "issue-promotion-receipt",
+    "data": {
+      "study": "shift-2-stern",
+      "epoch": 2,
+      "at": 133
+    },
+    "expect": {
+      "status": "issued",
+      "edition": 3,
+      "total": 1,
+      "target_epoch": 3
+    }
+  },
+  {
+    "action": "publish-bearing-index",
+    "data": {
+      "edition": 3,
+      "epoch": 2,
+      "at": 134
+    },
+    "error": 409
+  },
+  {
+    "action": "activate-promotion",
+    "data": {
+      "study": "shift-2-stern",
+      "epoch": 2,
+      "at": 135,
+      "handling": "snapshot"
+    },
+    "expect": {
+      "activated": true,
+      "edition": 3,
+      "epoch": 3,
+      "handling": "snapshot"
+    }
+  },
+  {
+    "action": "read-promotion-receipt",
+    "data": {
+      "study": "shift-2-stern"
+    },
+    "expect": {
+      "status": "activated",
+      "activated_epoch": 3,
+      "total": 1
+    }
+  },
+  {
+    "action": "read-study-order",
+    "data": {
+      "study": "shift-2-stern"
+    },
+    "expect": {
+      "status": "activated",
+      "total_adopted": 1
+    }
   }
 ]

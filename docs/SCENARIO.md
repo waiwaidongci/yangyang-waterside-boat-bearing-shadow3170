@@ -25,3 +25,25 @@
 | 19 | `publish-bearing-index` | `edition`、`epoch` |
 | 20 | `ingest-bearing-bands` | HTTP 409 |
 | 21 | `sample-outcomes` | 业务成功 |
+| 22 | `stage-bearing-index` | `edition` |
+| 23 | `open-study-order` | `status`、`total_adopted` |
+| 24 | `search-bearing-alarms` | `selected` |
+| 25 | `read-study-order` | `total_adopted`、`total_traffic` |
+| 26 | `mirror-search-query` | `unsafe`、`lost` |
+| 27 | `issue-promotion-receipt` | `status`、`total`、`target_epoch` |
+| 28 | `publish-bearing-index` | HTTP 409 |
+| 29 | `activate-promotion` | `activated`、`epoch` |
+| 30 | `read-promotion-receipt` | `status`、`activated_epoch` |
+| 31 | `read-study-order` | `status`、`total_adopted` |
+
+第 22–31 步演示独立观测研究单：开单圈定转速桶格并固定抽中比例、每格最低份数与总限额；查询按单抽样采用，同一有效帧只计一份；影子比对通过仍须研究单验收；换版回执写明研究单号、各格采用数和总数；生效期间凭研究单号回读放行明细。
+| 22 | `stage-bearing-index` | `edition`、`accepted` |
+| 23 | `open-study-order` | `status`、`budget` |
+| 24 | `search-bearing-alarms` | `selected`（抽中入格采用一份） |
+| 25 | `read-study-order` | `total_adopted`、`total_traffic` |
+| 26 | `mirror-search-query` | `unsafe`、`lost` |
+| 27 | `issue-promotion-receipt` | `status`、`total`、`target_epoch` |
+| 28 | `publish-bearing-index` | HTTP 409（研究单挂起候选换版） |
+| 29 | `activate-promotion` | `activated`、`epoch`、`handling` |
+| 30 | `read-promotion-receipt` | `status`、`activated_epoch` |
+| 31 | `read-study-order` | `status`、`total_adopted` |

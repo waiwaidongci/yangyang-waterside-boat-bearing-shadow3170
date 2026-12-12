@@ -3,7 +3,7 @@ from hashlib import blake2s
 import json
 from ..codec import encode, payload_hash
 from ..errors import ServiceError
-from . import editions, events, live_sources
+from . import editions, events, live_sources, study
 
 
 def configure(db):
@@ -78,6 +78,7 @@ def run(db, data, policy):
     db.execute('''INSERT INTO dispatch_receipt(receipt,scope,segment,epoch,at,item,request_hash,result)
         VALUES(?,?,?,?,?,?,?,?)''', (receipt, request['scope'], policy.segment(request['input']), active['epoch'],
                                     request['at'], output['selected'], signature, encode(output)))
+    study.record_query(db, request, output, active, policy, evaluate)
     return {**output, 'reused': False}
 
 
